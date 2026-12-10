@@ -3,6 +3,37 @@
 Formato inspirado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Cada
 versión corresponde a un tag `vX.Y` en `main`; `package.json` lleva el mismo número.
 
+## [2.2] — 2026-12-10
+
+Versión menor: cada sesión es de una sola part, y Errores y Sesiones filtran por ella. No hay
+migraciones ni cambia el esquema.
+
+### Añadido
+
+- **Filtro Part en Errores y Sesiones:** cada opción lleva su paper delante («RUOE · Part 3»,
+  «Listening · Part 2»), así que la misma part de otro paper no se mezcla. «Sin part» deja
+  las sesiones sin formato de examen. Se combina con los demás filtros y vive en la URL
+  (`/errores?practica=RUOE&parte=3`): sirve de marcador y se conserva al recargar y al ir
+  atrás o adelante. Un valor inválido se ignora.
+- **Aviso al importar un test con varias parts en una sesión:** la revisión avisa, sin
+  impedir guardar, de un parcial o simulacro sin part y de errores marcados `Part N ·` que
+  no son de la part de la sesión: «Divide este test en una sesión por part». Las tandas del
+  capturador no avisan.
+
+### Cambiado
+
+- **Una sesión, una part:** la especificación y la guía lo dejan escrito. Un test con
+  varias parts se registra como una sesión por part, con la part en la referencia
+  (`Test 2 · RUOE Part 3`), para que cada part cuente en la precisión RUOE.
+- Las instrucciones para preparar correcciones con IA piden una tanda por part y no
+  juntar varias parts en una sesión.
+
+### Notas para actualizar desde 2.1
+
+- No hay migración. Las sesiones que ya mezclan parts siguen como están: búscalas con el
+  filtro «Sin part» o por su referencia y divídelas en una sesión por part si quieres que
+  cuenten en la precisión RUOE.
+
 ## [2.1] — 2026-10-17
 
 Versión menor: llegan Notebook, Writing y la interfaz en inglés y español, y se revisa la
