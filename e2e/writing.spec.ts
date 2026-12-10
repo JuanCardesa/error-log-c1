@@ -35,6 +35,9 @@ function seedPair() {
 
 test('el enlace antiguo ?edit abre los datos en el lector y un ciclo se rechaza sin perder cambios', async ({ page }) => {
   const { pieces: before, original, rewrite } = seedPair();
+  // El seed fecha sus textos respecto a hoy: una fecha fija acabaría siendo anterior a la de
+  // escritura y la app mostraría ese error en vez del ciclo que se prueba aquí.
+  const correctedOn = original.date;
 
   await page.goto(`/writing?edit=${String(original.id)}`);
   await expect(page).toHaveURL(`/writing/${String(original.id)}?editar=1`);
@@ -45,7 +48,7 @@ test('el enlace antiguo ?edit abre los datos en el lector y un ciclo se rechaza 
   await drawer(page).getByRole('combobox', { name: 'Género', exact: true }).selectOption('REVIEW');
   await drawer(page).getByRole('combobox', { name: 'Estado', exact: true }).selectOption('AWAITING');
   await drawer(page).getByRole('combobox', { name: 'Corrector', exact: true }).selectOption('IA');
-  await drawer(page).getByLabel('Corregida').fill('2026-10-08');
+  await drawer(page).getByLabel('Corregida').fill(correctedOn);
   await drawer(page).getByLabel('Comentario de la profesora').fill('A stronger opening.');
   await drawer(page).getByLabel('Notas personales').fill('Review formal linking.');
   await drawer(page).getByLabel('Cronometrado', { exact: true }).uncheck();
@@ -58,7 +61,7 @@ test('el enlace antiguo ?edit abre los datos en el lector y un ciclo se rechaza 
   await expect(drawer(page).getByRole('combobox', { name: 'Género', exact: true })).toHaveValue('REVIEW');
   await expect(drawer(page).getByRole('combobox', { name: 'Estado', exact: true })).toHaveValue('AWAITING');
   await expect(drawer(page).getByRole('combobox', { name: 'Corrector', exact: true })).toHaveValue('IA');
-  await expect(drawer(page).getByLabel('Corregida')).toHaveValue('2026-10-08');
+  await expect(drawer(page).getByLabel('Corregida')).toHaveValue(correctedOn);
   await expect(drawer(page).getByLabel('Comentario de la profesora')).toHaveValue('A stronger opening.');
   await expect(drawer(page).getByLabel('Notas personales')).toHaveValue('Review formal linking.');
   await expect(drawer(page).getByLabel('Cronometrado', { exact: true })).not.toBeChecked();
@@ -72,7 +75,7 @@ test('el enlace antiguo ?edit abre los datos en el lector y un ciclo se rechaza 
   // Cerrado el drawer, la URL deja de abrirlo al recargar.
   await expect(page).toHaveURL(`/writing/${String(original.id)}`);
   expect(readPieces().find((piece) => piece.id === original.id)).toEqual({
-    ...original, wordCount: 299, genre: 'REVIEW', status: 'AWAITING', corrector: 'IA', correctedOn: '2026-10-08',
+    ...original, wordCount: 299, genre: 'REVIEW', status: 'AWAITING', corrector: 'IA', correctedOn,
     teacherComment: 'A stronger opening.', personalNotes: 'Review formal linking.', timed: false, bandLanguage: 4,
   });
 
