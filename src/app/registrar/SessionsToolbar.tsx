@@ -5,11 +5,14 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
+import type { Paper } from '@/lib/domain/enums';
+import { practiceFilterParams } from '@/lib/domain/practiceFilter';
 import { FilterBar } from '../_shared/FilterBar';
 import { FilterMenu } from '../_shared/FilterMenu';
 import { useT } from '../_shared/i18nClient';
 import ui from '../_shared/ui.module.css';
-import { type ListParams, listHref } from './listParams';
+import { partFilterMenu } from '../_shared/partFilterMenu';
+import { type ListParams, listHref, listPracticeFilter } from './listParams';
 
 /**
  * Búsqueda y filtros del historial. Todo vive en la URL: volver desde una sesión
@@ -21,7 +24,12 @@ const PRACTICES = ['', 'RUOE', 'WRITING', 'LISTENING', 'SPEAKING', 'libre'] as c
 
 const DEBOUNCE_MS = 250;
 
-export function SessionsToolbar({ params, openCount }: { readonly params: ListParams; readonly openCount: number }) {
+export function SessionsToolbar({ params, openCount, practices }: {
+  readonly params: ListParams;
+  readonly openCount: number;
+  /** Pares paper/part con alguna sesión, para el menú Part. */
+  readonly practices: readonly { readonly paper: Paper; readonly part: number }[];
+}) {
   const t = useT();
   const router = useRouter();
   const [q, setQ] = useState(params.q);
@@ -39,6 +47,13 @@ export function SessionsToolbar({ params, openCount }: { readonly params: ListPa
   const practiceLabel = (value: (typeof PRACTICES)[number]): string => value === '' ? t.sessionView.practiceAll
     : value === 'libre' ? t.format.noExamFormat : t.labels.paperLong[value];
   const practice = PRACTICES.find((value) => value === params.practica) ?? '';
+  const part = partFilterMenu({
+    filter: listPracticeFilter(params),
+    practices,
+    withPaperMenu: true,
+    href: (filter) => listHref(params, practiceFilterParams(filter)),
+    t,
+  });
 
   return (
     <FilterBar
@@ -67,13 +82,14 @@ export function SessionsToolbar({ params, openCount }: { readonly params: ListPa
         label={t.sessionForm.practice}
         text={practice === '' ? t.sessionForm.practice : t.sessionView.practiceFilter(practiceLabel(practice))}
         options={PRACTICES.map((value) => ({
-          key: value, href: listHref(params, { practica: value }), current: value === params.practica,
+          key: value, href: listHref(params, { practica: value, parte: '' }), current: value === params.practica,
           label: value === '' ? t.sessionView.allPractices : practiceLabel(value),
         }))}
         clear={practice === '' ? undefined : {
-          href: listHref(params, { practica: '' }), label: t.errors.removeFilter(practiceLabel(practice)),
+          href: listHref(params, { practica: '', parte: '' }), label: t.errors.removeFilter(practiceLabel(practice)),
         }}
       />
+      <FilterMenu align="end" {...part} />
       <Link
         href={listHref(params, { orden: params.orden === 'asc' ? '' : 'asc' })}
         className={ui.filterButton}

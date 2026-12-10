@@ -296,6 +296,24 @@
   gap: var(--space-3);
 }
 
+/* Aviso de una sesión con varias parts: informa, no bloquea el guardado. */
+.partWarning {
+  flex-wrap: wrap;
+}
+
+.partWarningText {
+  display: flex;
+  flex: 1 1 320px;
+  flex-direction: column;
+  gap: 2px;
+  color: var(--color-ink-2);
+}
+
+.partWarningText strong {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
 .alertText {
   display: flex;
   flex: 1 1 320px;

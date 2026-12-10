@@ -8,10 +8,12 @@ import {
   lastUsedCategory,
   listErrors,
   listOpenSessions,
+  listPractices,
   searchSessions,
   sessionDeletionImpact,
 } from '@/lib/db/repo';
-import { PAPERS, SOURCES } from '@/lib/domain/enums';
+import { SOURCES } from '@/lib/domain/enums';
+import { practiceFilterQuery } from '@/lib/domain/practiceFilter';
 import type { SessionRow } from '@/lib/domain/types';
 import type { Messages } from '@/lib/i18n';
 import { toIsoDate } from '@/lib/time/dates';
@@ -27,7 +29,7 @@ import type { SearchParams } from '../_shared/window';
 import { BackToList, RememberList } from './BackToList';
 import { BatchDone } from './BatchDone';
 import { ImportHost } from './ImportHost';
-import { type ListParams, hasFilters, listHref, parseListParams } from './listParams';
+import { type ListParams, hasFilters, listHref, listPracticeFilter, parseListParams } from './listParams';
 import { ManualSession } from './ManualSession';
 import { PasteEntry } from './PasteEntry';
 import { SessionControls } from './SessionControls';
@@ -77,12 +79,11 @@ function SessionList({ params, fromWriting, newSession, today, t }: {
   const q = params.q.toLowerCase();
   // La fuente se busca por su nombre en el idioma en que se lee.
   const sources = q === '' ? [] : SOURCES.filter((source) => t.labels.source[source].toLowerCase().includes(q));
-  const paper = params.practica === 'libre' ? 'NONE' as const : PAPERS.find((value) => value === params.practica);
   const filters = {
     q: params.q,
     sources,
     status: params.estado === 'abiertas' ? 'OPEN' as const : undefined,
-    paper,
+    ...practiceFilterQuery(listPracticeFilter(params)),
     order: params.orden === 'asc' ? 'asc' as const : 'desc' as const,
   };
   const firstPass = searchSessions(db, { ...filters, limit: PAGE_SIZE, offset: (params.p - 1) * PAGE_SIZE });
@@ -121,7 +122,7 @@ function SessionList({ params, fromWriting, newSession, today, t }: {
           </section>
         ) : (
           <section className={styles.history} aria-label={t.sessions.history}>
-            <SessionsToolbar params={params} openCount={openCount} />
+            <SessionsToolbar params={params} openCount={openCount} practices={listPractices(db)} />
             {rows.length === 0 ? (
               <EmptyState
                 cause={params.q === '' ? t.sessions.noMatchFilters : t.sessions.noMatchQuery(params.q)}

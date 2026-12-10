@@ -409,7 +409,7 @@ export const en = {
      * contrato con el importador y llegan ya escritos (`v`). La regla se sigue pidiendo en
      * español en los dos idiomas: el idioma de la interfaz no cambia el de lo que se guarda.
      */
-    aiPrompt: (v: AiPromptValues) => `Convert into JSON the English corrections that I paste or attach as photos or screenshots, so I can import them into my Error Log C1. Process only one practice session per batch: every error must belong to that same session.
+    aiPrompt: (v: AiPromptValues) => `Convert into JSON the English corrections that I paste or attach as photos or screenshots, so I can import them into my Error Log C1. Process only one practice session per batch: every error must belong to that same session. A session is a single exam part: if the corrections cover several parts (a mock test or a partial), do not merge them into one session or set paper and part to null; process only one part and tell me the others go in separate batches, one per part.
 
 OUTPUT FORMAT
 
@@ -682,6 +682,11 @@ Session details and corrections (text or attached images):
     closeHeader: 'Close session details',
     headerIgnored: (title: string) => `The block had session details: they don’t replace or add to the counts of “${title}”.`,
     headerMissingItems: 'The session’s items and correct answers are missing. Fill them in under “Edit session”.',
+    partWarningTitle: 'One part per session',
+    partWarningMissing: (kind: string) => `This ${kind} session has no part.`,
+    partWarningPrefixes: (parts: string) => `The session has no part, but some errors are marked ${parts}.`,
+    partWarningMismatch: (session: string, parts: string) => `The session is ${session}, but some errors are marked ${parts}.`,
+    partWarningAction: 'Split this test into one session per part. You can still save it as it is.',
     newSessionData: 'New session details',
     filterList: 'Filter the list',
     all: 'All',
@@ -755,6 +760,13 @@ Session details and corrections (text or attached images):
     noMatch: 'No errors match the search and the active filters.',
     none: 'No errors yet. They’ll appear here when you save your first session.',
     pages: 'Error pages',
+  },
+
+  partFilter: {
+    label: 'Part',
+    all: 'All parts',
+    paperAll: (paper: string) => `${paper} · all parts`,
+    none: 'No part',
   },
 
   certainties: {

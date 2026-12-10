@@ -23,6 +23,7 @@ import {
   lastUsedCategory,
   listErrors,
   listOpenSessions,
+  listPractices,
   listSessions,
   searchErrors,
   searchSessions,
@@ -414,6 +415,35 @@ describe('busqueda del historial', () => {
     expect(countOpenSessions(db)).toBe(2);
   });
 
+  it('filtra por paper y part juntos, sin mezclar la misma part de otro paper', () => {
+    const wordFormation = createSession(db, sessionInput({ paper: 'RUOE', part: 3, sourceRef: 'Test 2 · RUOE Part 3' }));
+    createSession(db, sessionInput({ paper: 'RUOE', part: 4, sourceRef: 'Test 2 · RUOE Part 4' }));
+    createSession(db, sessionInput({ paper: 'LISTENING', part: 3, sourceRef: 'Test 2 · Listening Part 3' }));
+    createSession(db, sessionInput({ paper: null, part: null, sourceRef: 'Unidad 1' }));
+
+    const refs = (filters: Parameters<typeof searchSessions>[1]) => searchSessions(db, filters).rows.map((s) => s.sourceRef);
+    expect(refs({ paper: 'RUOE', part: 3, limit: 10, offset: 0 })).toEqual(['Test 2 · RUOE Part 3']);
+    expect(searchSessions(db, { paper: 'RUOE', limit: 10, offset: 0 }).total).toBe(2);
+    expect(refs({ paper: 'NONE', limit: 10, offset: 0 })).toEqual(['Unidad 1']);
+    // Con otro filtro, en AND.
+    expect(refs({ paper: 'RUOE', part: 3, q: 'part 4', limit: 10, offset: 0 })).toEqual([]);
+    expect(refs({ paper: 'RUOE', part: 3, q: 'test 2', limit: 10, offset: 0 })).toEqual(['Test 2 · RUOE Part 3']);
+    // Una part sin paper no filtra: sola es ambigua.
+    expect(searchSessions(db, { part: 3, limit: 10, offset: 0 }).total).toBe(4);
+    expect(wordFormation.part).toBe(3);
+  });
+
+  it('lista los pares paper/part con sesiones, ordenados y sin repetir', () => {
+    createSession(db, sessionInput({ paper: 'LISTENING', part: 2 }));
+    createSession(db, sessionInput({ paper: 'RUOE', part: 4 }));
+    createSession(db, sessionInput({ paper: 'RUOE', part: 4 }));
+    createSession(db, sessionInput({ paper: 'RUOE', part: 3 }));
+    createSession(db, sessionInput({ paper: null, part: null }));
+    expect(listPractices(db)).toEqual([
+      { paper: 'RUOE', part: 3 }, { paper: 'RUOE', part: 4 }, { paper: 'LISTENING', part: 2 },
+    ]);
+  });
+
   it('pagina y ordena por fecha en los dos sentidos', () => {
     for (const day of ['01', '02', '03']) createSession(db, sessionInput({ date: `2026-09-${day}` }));
     const first = searchSessions(db, { limit: 2, offset: 0 });
@@ -454,6 +484,28 @@ describe('busqueda de errores', () => {
     expect(searchErrors(db, { anki: 'pendiente', limit: 10, offset: 0 }).rows[0]?.error.cause).toBe('DESCONOCIMIENTO');
     // Lo mas reciente primero, por fecha de la practica.
     expect(searchErrors(db, { limit: 10, offset: 0 }).rows.map((r) => r.session.date)).toEqual(['2026-09-12', '2026-09-01']);
+  });
+
+  it('filtra por la part de la sesión, de cualquier test o fuente, y la combina con otros filtros', () => {
+    const test1 = createSession(db, sessionInput({ paper: 'RUOE', part: 3, source: 'TRAINER', sourceRef: 'Test 1 · RUOE Part 3' }));
+    const book = createSession(db, sessionInput({ paper: 'RUOE', part: 3, source: 'LIBRO', sourceRef: 'Unit 4 · p. 52' }));
+    const listening = createSession(db, sessionInput({ paper: 'LISTENING', part: 3 }));
+    const transformations = createSession(db, sessionInput({ paper: 'RUOE', part: 4 }));
+    const free = createSession(db, sessionInput({ paper: null, part: null }));
+    const wf1 = createError(db, errorInput(test1.id, { category: 'WORD_FORMATION' }));
+    const wf2 = createError(db, errorInput(book.id, { category: 'WORD_FORMATION', cause: 'DESPISTE' }));
+    createError(db, errorInput(listening.id, { category: 'WORD_FORMATION' }));
+    createError(db, errorInput(transformations.id));
+    const unformatted = createError(db, errorInput(free.id));
+
+    const ids = (filters: Omit<Parameters<typeof searchErrors>[1], 'limit' | 'offset'>) =>
+      searchErrors(db, { ...filters, limit: 10, offset: 0 }).rows.map((r) => r.error.id).sort((a, b) => a - b);
+    expect(ids({ paper: 'RUOE', part: 3 })).toEqual([wf1.id, wf2.id]);
+    expect(searchErrors(db, { paper: 'RUOE', part: 3, limit: 10, offset: 0 }).total).toBe(2);
+    expect(ids({ paper: 'RUOE', part: 3, cause: 'DESPISTE' })).toEqual([wf2.id]);
+    expect(ids({ paper: 'RUOE' })).toHaveLength(3);
+    expect(ids({ paper: 'NONE' })).toEqual([unformatted.id]);
+    expect(ids({ category: 'WORD_FORMATION', paper: 'LISTENING', part: 2 })).toEqual([]);
   });
 
   it('desde Q2 solo cuenta sesiones con items contabilizados', () => {
