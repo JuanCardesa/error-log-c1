@@ -698,6 +698,13 @@ Datos de la sesion y correcciones (texto o imagenes adjuntas):
     pages: 'Páginas de errores',
   },
 
+  partFilter: {
+    label: 'Part',
+    all: 'Todas las parts',
+    paperAll: (paper) => `${paper} · todas las parts`,
+    none: 'Sin part',
+  },
+
   certainties: {
     introBefore: 'Errores registrados con confianza «Seguro» en los ',
     introStrong: (days) => `últimos ${String(days)} días, periodo fijo`,

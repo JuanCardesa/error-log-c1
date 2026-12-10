@@ -2,8 +2,9 @@ import { X } from 'lucide-react';
 import Link from 'next/link';
 
 import { getDb } from '@/lib/db/client';
-import { type AnkiFilter, distinctSubcategories, getError, getSession, searchErrors } from '@/lib/db/repo';
+import { type AnkiFilter, distinctSubcategories, getError, getSession, listPractices, searchErrors } from '@/lib/db/repo';
 import { CATEGORIES, CAUSES, CONFIDENCES } from '@/lib/domain/enums';
+import { type PracticeFilter, parsePracticeFilter, practiceFilterParams, practiceFilterQuery } from '@/lib/domain/practiceFilter';
 import { WINDOW_DAYS_OPTIONS } from '@/lib/domain/thresholds';
 import { toIsoDate, windowStart } from '@/lib/time/dates';
 import { ErrorExplorer, type ExplorerRow } from '../_shared/errors/ErrorExplorer';
@@ -12,6 +13,7 @@ import { FilterBar } from '../_shared/FilterBar';
 import { FilterMenu } from '../_shared/FilterMenu';
 import { getT } from '../_shared/i18nServer';
 import { LiveSearch } from '../_shared/LiveSearch';
+import { partFilterMenu } from '../_shared/partFilterMenu';
 import { PageHeader } from '../_shared/PageHeader';
 import { RouteTabs } from '../_shared/RouteTabs';
 import ui from '../_shared/ui.module.css';
@@ -42,6 +44,9 @@ export default async function ErroresPage({ searchParams }: { readonly searchPar
   const cause = pick(CAUSES, one(params['causa']));
   const confidence = pick(CONFIDENCES, one(params['conf']));
   const anki = pick(['pendiente', 'convertida', 'no-aplica'] as const, one(params['anki']));
+  // Paper y part de la sesión: `?practica=RUOE&parte=3`, `?practica=libre` (sin part).
+  const practice = parsePracticeFilter(one(params['practica']), one(params['parte']));
+  const { practica, parte } = practiceFilterParams(practice);
   const days = WINDOW_DAYS_OPTIONS.find((value) => String(value) === one(params['w']));
   const withItemsOnly = one(params['items']) === '1';
   const requestedPage = Number(one(params['p']));
@@ -57,6 +62,7 @@ export default async function ErroresPage({ searchParams }: { readonly searchPar
     cause,
     confidence,
     anki,
+    ...practiceFilterQuery(practice),
     from: days === undefined ? undefined : windowStart(now, days),
     to: days === undefined ? undefined : toIsoDate(now),
     withItemsOnly,
@@ -79,6 +85,7 @@ export default async function ErroresPage({ searchParams }: { readonly searchPar
     const next = new URLSearchParams();
     const base: Record<string, string | undefined> = {
       q: q || undefined, cat: category, causa: cause, conf: confidence, anki,
+      practica: practica || undefined, parte: parte || undefined,
       w: days === undefined ? undefined : String(days), items: withItemsOnly ? '1' : undefined,
     };
     for (const [key, value] of Object.entries({ ...base, ...overrides })) if (value !== undefined && value !== '') next.set(key, value);
@@ -96,7 +103,17 @@ export default async function ErroresPage({ searchParams }: { readonly searchPar
   };
 
   const filtered = q !== '' || category !== undefined || cause !== undefined || confidence !== undefined
-    || anki !== undefined || days !== undefined || withItemsOnly;
+    || anki !== undefined || practice.kind !== 'ALL' || days !== undefined || withItemsOnly;
+  const part = partFilterMenu({
+    filter: practice,
+    practices: listPractices(db),
+    withPaperMenu: false,
+    href: (filter: PracticeFilter) => {
+      const next = practiceFilterParams(filter);
+      return href({ practica: next.practica || undefined, parte: next.parte || undefined });
+    },
+    t,
+  });
 
   return (
     <div className={styles.page}>
@@ -157,6 +174,7 @@ export default async function ErroresPage({ searchParams }: { readonly searchPar
             href: href({ anki: undefined }), label: t.errors.removeFilter(t.errors.ankiChip(t.labels.ankiState[ANKI_FILTERS[anki]])),
           }}
         />
+        <FilterMenu {...part} />
         <FilterMenu
           label={t.errors.practiceDate}
           text={days === undefined ? t.errors.practiceDate : t.common.filterValue(t.errors.practiceDate, t.errors.lastDays(days))}

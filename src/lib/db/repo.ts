@@ -1,6 +1,7 @@
 import { type SQL, and, asc, desc, eq, inArray, isNotNull, isNull, notInArray, or, sql } from 'drizzle-orm';
 
 import { CAUSES, generatesCard, type Category, type Cause, type Confidence, type Paper, type SessionStatus, type Source, type WritingStatus } from '../domain/enums';
+import { sortPractices } from '../domain/practiceFilter';
 import { withSessionFormat } from '../domain/session';
 import type { ErrorRow, SessionRow, WritingPieceRow } from '../domain/types';
 import type {
@@ -55,6 +56,8 @@ export interface SessionSearch {
   readonly status?: SessionStatus;
   /** `NONE` = sin formato de examen. */
   readonly paper?: Paper | 'NONE';
+  /** Part del paper; sin `paper` concreto no filtra. */
+  readonly part?: number;
   readonly order?: 'desc' | 'asc';
   readonly limit: number;
   readonly offset: number;
@@ -87,8 +90,7 @@ export function searchSessions(db: Db, filters: SessionSearch): { rows: SessionL
     if (any !== undefined) conditions.push(any);
   }
   if (filters.status !== undefined) conditions.push(eq(session.status, filters.status));
-  if (filters.paper === 'NONE') conditions.push(isNull(session.paper));
-  else if (filters.paper !== undefined) conditions.push(eq(session.paper, filters.paper));
+  conditions.push(...practiceConditions(filters));
 
   const where = conditions.length === 0 ? undefined : and(...conditions);
   const direction = filters.order === 'asc' ? asc : desc;
@@ -109,6 +111,28 @@ export function searchSessions(db: Db, filters: SessionSearch): { rows: SessionL
   return { rows, total };
 }
 
+/**
+ * Paper y part de la sesión. La part sola no se filtra: RUOE Part 3 no es Listening Part 3.
+ * `NONE` deja las sesiones sin formato de examen, que son también las que no tienen part.
+ */
+function practiceConditions(filters: { readonly paper?: Paper | 'NONE'; readonly part?: number }): SQL[] {
+  if (filters.paper === 'NONE') return [isNull(session.paper)];
+  if (filters.paper === undefined) return [];
+  return filters.part === undefined
+    ? [eq(session.paper, filters.paper)]
+    : [eq(session.paper, filters.paper), eq(session.part, filters.part)];
+}
+
+/** Pares paper/part que tienen alguna sesión, para ofrecerlos en los filtros. */
+export function listPractices(db: Db): { paper: Paper; part: number }[] {
+  const rows = db
+    .selectDistinct({ paper: session.paper, part: session.part })
+    .from(session)
+    .where(isNotNull(session.paper))
+    .all();
+  return sortPractices(rows.flatMap(({ paper, part }) => (paper === null || part === null ? [] : [{ paper, part }])));
+}
+
 export type AnkiFilter = 'pendiente' | 'convertida' | 'no-aplica';
 
 export interface ErrorSearch {
@@ -118,6 +142,9 @@ export interface ErrorSearch {
   readonly cause?: Cause;
   readonly confidence?: Confidence;
   readonly anki?: AnkiFilter;
+  /** Paper y part de la sesión del error (`NONE` = sin formato de examen). */
+  readonly paper?: Paper | 'NONE';
+  readonly part?: number;
   /** Fecha de la práctica (la de la sesión), ambos extremos incluidos. */
   readonly from?: string;
   readonly to?: string;
@@ -155,6 +182,7 @@ export function searchErrors(db: Db, filters: ErrorSearch): { rows: ErrorWithSes
   if (filters.from !== undefined) conditions.push(sql`${session.date} >= ${filters.from}`);
   if (filters.to !== undefined) conditions.push(sql`${session.date} <= ${filters.to}`);
   if (filters.withItemsOnly === true) conditions.push(isNotNull(session.itemsTotal));
+  conditions.push(...practiceConditions(filters));
 
   const where = conditions.length === 0 ? undefined : and(...conditions);
   const rows = db

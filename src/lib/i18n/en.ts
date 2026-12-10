@@ -757,6 +757,13 @@ Session details and corrections (text or attached images):
     pages: 'Error pages',
   },
 
+  partFilter: {
+    label: 'Part',
+    all: 'All parts',
+    paperAll: (paper: string) => `${paper} · all parts`,
+    none: 'No part',
+  },
+
   certainties: {
     introBefore: 'Errors logged with “Sure” confidence in the ',
     introStrong: (days: number) => `last ${String(days)} days, fixed period`,

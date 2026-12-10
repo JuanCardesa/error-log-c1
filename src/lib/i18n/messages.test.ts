@@ -86,6 +86,7 @@ function render(t: Messages, n: number) {
     'errorForm.charactersMissing': t.errorForm.charactersMissing(n, 15),
     'errorForm.carriedFrom': t.errorForm.carriedFrom(fields),
     'errorForm.moreDetailsHint': t.errorForm.moreDetailsHint(enabled),
+    'partFilter.paperAll': t.partFilter.paperAll('RUOE'),
     'paste.detectedRows': t.paste.detectedRows(n),
     'paste.detectedSession': t.paste.detectedSession(n),
     'paste.headerIgnored': t.paste.headerIgnored("Mi apunte — café"),
