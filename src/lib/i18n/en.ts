@@ -409,7 +409,7 @@ export const en = {
      * contrato con el importador y llegan ya escritos (`v`). La regla se sigue pidiendo en
      * español en los dos idiomas: el idioma de la interfaz no cambia el de lo que se guarda.
      */
-    aiPrompt: (v: AiPromptValues) => `Convert into JSON the English corrections that I paste or attach as photos or screenshots, so I can import them into my Error Log C1. Process only one practice session per batch: every error must belong to that same session.
+    aiPrompt: (v: AiPromptValues) => `Convert into JSON the English corrections that I paste or attach as photos or screenshots, so I can import them into my Error Log C1. Process only one practice session per batch: every error must belong to that same session. A session is a single exam part: if the corrections cover several parts (a mock test or a partial), do not merge them into one session or set paper and part to null; process only one part and tell me the others go in separate batches, one per part.
 
 OUTPUT FORMAT
 

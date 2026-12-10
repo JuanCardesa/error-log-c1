@@ -350,7 +350,7 @@ export const es: PartialMessages<Messages> = {
       `${repeated ? 'Tanda ya guardada' : 'Sesión creada'} con ${errors(created)}.${skipped > 0
         ? ` ${skipped === 1 ? '1 repetido omitido' : `${String(skipped)} repetidos omitidos`}.` : ''}`,
     templateHeaders: ['Item', 'Enunciado', 'Mi respuesta', 'Correcta', 'Categoria', 'Regla'],
-    aiPrompt: (v) => `Convierte en JSON las correcciones de ingles que pegue o adjunte como fotos o capturas, para importarlas en mi Error Log C1. Procesa una sola sesion de practica por tanda: todos los errores deben pertenecer a esa misma sesion.
+    aiPrompt: (v) => `Convierte en JSON las correcciones de ingles que pegue o adjunte como fotos o capturas, para importarlas en mi Error Log C1. Procesa una sola sesion de practica por tanda: todos los errores deben pertenecer a esa misma sesion. Una sesion es una sola part del examen: si las correcciones abarcan varias parts (un simulacro o un parcial), no las juntes en una sesion ni pongas paper y part a null; procesa solo una part y dime que las demas van en tandas aparte, una por part.
 
 FORMATO DE SALIDA
 

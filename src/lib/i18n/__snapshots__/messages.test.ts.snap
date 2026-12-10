@@ -65,7 +65,7 @@ exports[`dynamic interface messages (en) > renders counts and optional details f
   "format.part": "Part null",
   "format.percent": "42.5%",
   "format.sessions": "0 sessions",
-  "import.aiPrompt": "Convert into JSON the English corrections that I paste or attach as photos or screenshots, so I can import them into my Error Log C1. Process only one practice session per batch: every error must belong to that same session.
+  "import.aiPrompt": "Convert into JSON the English corrections that I paste or attach as photos or screenshots, so I can import them into my Error Log C1. Process only one practice session per batch: every error must belong to that same session. A session is a single exam part: if the corrections cover several parts (a mock test or a partial), do not merge them into one session or set paper and part to null; process only one part and tell me the others go in separate batches, one per part.
 
 OUTPUT FORMAT
 
@@ -397,7 +397,7 @@ exports[`dynamic interface messages (en) > renders counts and optional details f
   "format.part": "Part 1",
   "format.percent": "42.5%",
   "format.sessions": "1 session",
-  "import.aiPrompt": "Convert into JSON the English corrections that I paste or attach as photos or screenshots, so I can import them into my Error Log C1. Process only one practice session per batch: every error must belong to that same session.
+  "import.aiPrompt": "Convert into JSON the English corrections that I paste or attach as photos or screenshots, so I can import them into my Error Log C1. Process only one practice session per batch: every error must belong to that same session. A session is a single exam part: if the corrections cover several parts (a mock test or a partial), do not merge them into one session or set paper and part to null; process only one part and tell me the others go in separate batches, one per part.
 
 OUTPUT FORMAT
 
@@ -729,7 +729,7 @@ exports[`dynamic interface messages (en) > renders counts and optional details f
   "format.part": "Part 2",
   "format.percent": "42.5%",
   "format.sessions": "2 sessions",
-  "import.aiPrompt": "Convert into JSON the English corrections that I paste or attach as photos or screenshots, so I can import them into my Error Log C1. Process only one practice session per batch: every error must belong to that same session.
+  "import.aiPrompt": "Convert into JSON the English corrections that I paste or attach as photos or screenshots, so I can import them into my Error Log C1. Process only one practice session per batch: every error must belong to that same session. A session is a single exam part: if the corrections cover several parts (a mock test or a partial), do not merge them into one session or set paper and part to null; process only one part and tell me the others go in separate batches, one per part.
 
 OUTPUT FORMAT
 
@@ -1061,7 +1061,7 @@ exports[`dynamic interface messages (es) > renders counts and optional details f
   "format.part": "Part null",
   "format.percent": "42.5 %",
   "format.sessions": "0 sesiones",
-  "import.aiPrompt": "Convierte en JSON las correcciones de ingles que pegue o adjunte como fotos o capturas, para importarlas en mi Error Log C1. Procesa una sola sesion de practica por tanda: todos los errores deben pertenecer a esa misma sesion.
+  "import.aiPrompt": "Convierte en JSON las correcciones de ingles que pegue o adjunte como fotos o capturas, para importarlas en mi Error Log C1. Procesa una sola sesion de practica por tanda: todos los errores deben pertenecer a esa misma sesion. Una sesion es una sola part del examen: si las correcciones abarcan varias parts (un simulacro o un parcial), no las juntes en una sesion ni pongas paper y part a null; procesa solo una part y dime que las demas van en tandas aparte, una por part.
 
 FORMATO DE SALIDA
 
@@ -1393,7 +1393,7 @@ exports[`dynamic interface messages (es) > renders counts and optional details f
   "format.part": "Part 1",
   "format.percent": "42.5 %",
   "format.sessions": "1 sesión",
-  "import.aiPrompt": "Convierte en JSON las correcciones de ingles que pegue o adjunte como fotos o capturas, para importarlas en mi Error Log C1. Procesa una sola sesion de practica por tanda: todos los errores deben pertenecer a esa misma sesion.
+  "import.aiPrompt": "Convierte en JSON las correcciones de ingles que pegue o adjunte como fotos o capturas, para importarlas en mi Error Log C1. Procesa una sola sesion de practica por tanda: todos los errores deben pertenecer a esa misma sesion. Una sesion es una sola part del examen: si las correcciones abarcan varias parts (un simulacro o un parcial), no las juntes en una sesion ni pongas paper y part a null; procesa solo una part y dime que las demas van en tandas aparte, una por part.
 
 FORMATO DE SALIDA
 
@@ -1725,7 +1725,7 @@ exports[`dynamic interface messages (es) > renders counts and optional details f
   "format.part": "Part 2",
   "format.percent": "42.5 %",
   "format.sessions": "2 sesiones",
-  "import.aiPrompt": "Convierte en JSON las correcciones de ingles que pegue o adjunte como fotos o capturas, para importarlas en mi Error Log C1. Procesa una sola sesion de practica por tanda: todos los errores deben pertenecer a esa misma sesion.
+  "import.aiPrompt": "Convierte en JSON las correcciones de ingles que pegue o adjunte como fotos o capturas, para importarlas en mi Error Log C1. Procesa una sola sesion de practica por tanda: todos los errores deben pertenecer a esa misma sesion. Una sesion es una sola part del examen: si las correcciones abarcan varias parts (un simulacro o un parcial), no las juntes en una sesion ni pongas paper y part a null; procesa solo una part y dime que las demas van en tandas aparte, una por part.
 
 FORMATO DE SALIDA
 
