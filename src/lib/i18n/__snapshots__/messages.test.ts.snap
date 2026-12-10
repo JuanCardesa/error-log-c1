@@ -65,7 +65,7 @@ exports[`dynamic interface messages (en) > renders counts and optional details f
   "format.part": "Part null",
   "format.percent": "42.5%",
   "format.sessions": "0 sessions",
-  "import.aiPrompt": "Convert into JSON the English corrections that I paste or attach as photos or screenshots, so I can import them into my Error Log C1. Process only one practice session per batch: every error must belong to that same session.
+  "import.aiPrompt": "Convert into JSON the English corrections that I paste or attach as photos or screenshots, so I can import them into my Error Log C1. Process only one practice session per batch: every error must belong to that same session. A session is a single exam part: if the corrections cover several parts (a mock test or a partial), do not merge them into one session or set paper and part to null; process only one part and tell me the others go in separate batches, one per part.
 
 OUTPUT FORMAT
 
@@ -158,6 +158,7 @@ Session details and corrections (text or attached images):
   "palette.goTo": "Go to [section]",
   "palette.noResults": "No results for “café & té”.",
   "palette.switchLanguage": "Switch language to [language]",
+  "partFilter.paperAll": "RUOE · all parts",
   "paste.detectedRows": "Detected: 0 errors without session details",
   "paste.detectedSession": "Detected: session + 0 errors",
   "paste.headerIgnored": "If the text includes session details, they don’t replace or add to the counts of “Mi apunte — café”.",
@@ -191,6 +192,9 @@ Session details and corrections (text or attached images):
   "review.editorTitle": "Error 2 of 12",
   "review.headerIgnored": "The block had session details: they don’t replace or add to the counts of “Mi apunte — café”.",
   "review.moreDetailsHint": "· prompt, item, subcategory",
+  "review.partWarningMismatch": "The session is RUOE · Part 3, but some errors are marked Part 4.",
+  "review.partWarningMissing": "This Parcial session has no part.",
+  "review.partWarningPrefixes": "The session has no part, but some errors are marked Part 1 y Part 4.",
   "review.pendingBar": "0 of 5 ready · the batch is saved in one go",
   "review.pendingCount": "Pending · 0",
   "review.pickerOption": "Error 2 of 12",
@@ -393,7 +397,7 @@ exports[`dynamic interface messages (en) > renders counts and optional details f
   "format.part": "Part 1",
   "format.percent": "42.5%",
   "format.sessions": "1 session",
-  "import.aiPrompt": "Convert into JSON the English corrections that I paste or attach as photos or screenshots, so I can import them into my Error Log C1. Process only one practice session per batch: every error must belong to that same session.
+  "import.aiPrompt": "Convert into JSON the English corrections that I paste or attach as photos or screenshots, so I can import them into my Error Log C1. Process only one practice session per batch: every error must belong to that same session. A session is a single exam part: if the corrections cover several parts (a mock test or a partial), do not merge them into one session or set paper and part to null; process only one part and tell me the others go in separate batches, one per part.
 
 OUTPUT FORMAT
 
@@ -486,6 +490,7 @@ Session details and corrections (text or attached images):
   "palette.goTo": "Go to [section]",
   "palette.noResults": "No results for “café & té”.",
   "palette.switchLanguage": "Switch language to [language]",
+  "partFilter.paperAll": "RUOE · all parts",
   "paste.detectedRows": "Detected: 1 error without session details",
   "paste.detectedSession": "Detected: session + 1 error",
   "paste.headerIgnored": "If the text includes session details, they don’t replace or add to the counts of “Mi apunte — café”.",
@@ -519,6 +524,9 @@ Session details and corrections (text or attached images):
   "review.editorTitle": "Error 2 of 12",
   "review.headerIgnored": "The block had session details: they don’t replace or add to the counts of “Mi apunte — café”.",
   "review.moreDetailsHint": "· prompt, item, subcategory, at the end of the session",
+  "review.partWarningMismatch": "The session is RUOE · Part 3, but some errors are marked Part 4.",
+  "review.partWarningMissing": "This Parcial session has no part.",
+  "review.partWarningPrefixes": "The session has no part, but some errors are marked Part 1 y Part 4.",
   "review.pendingBar": "1 of 5 ready · the batch is saved in one go",
   "review.pendingCount": "Pending · 1",
   "review.pickerOption": "Error 2 of 12 · missing",
@@ -721,7 +729,7 @@ exports[`dynamic interface messages (en) > renders counts and optional details f
   "format.part": "Part 2",
   "format.percent": "42.5%",
   "format.sessions": "2 sessions",
-  "import.aiPrompt": "Convert into JSON the English corrections that I paste or attach as photos or screenshots, so I can import them into my Error Log C1. Process only one practice session per batch: every error must belong to that same session.
+  "import.aiPrompt": "Convert into JSON the English corrections that I paste or attach as photos or screenshots, so I can import them into my Error Log C1. Process only one practice session per batch: every error must belong to that same session. A session is a single exam part: if the corrections cover several parts (a mock test or a partial), do not merge them into one session or set paper and part to null; process only one part and tell me the others go in separate batches, one per part.
 
 OUTPUT FORMAT
 
@@ -814,6 +822,7 @@ Session details and corrections (text or attached images):
   "palette.goTo": "Go to [section]",
   "palette.noResults": "No results for “café & té”.",
   "palette.switchLanguage": "Switch language to [language]",
+  "partFilter.paperAll": "RUOE · all parts",
   "paste.detectedRows": "Detected: 2 errors without session details",
   "paste.detectedSession": "Detected: session + 2 errors",
   "paste.headerIgnored": "If the text includes session details, they don’t replace or add to the counts of “Mi apunte — café”.",
@@ -847,6 +856,9 @@ Session details and corrections (text or attached images):
   "review.editorTitle": "Error 2 of 12",
   "review.headerIgnored": "The block had session details: they don’t replace or add to the counts of “Mi apunte — café”.",
   "review.moreDetailsHint": "· prompt, item, subcategory",
+  "review.partWarningMismatch": "The session is RUOE · Part 3, but some errors are marked Part 4.",
+  "review.partWarningMissing": "This Parcial session has no part.",
+  "review.partWarningPrefixes": "The session has no part, but some errors are marked Part 1 y Part 4.",
   "review.pendingBar": "2 of 5 ready · the batch is saved in one go",
   "review.pendingCount": "Pending · 2",
   "review.pickerOption": "Error 2 of 12",
@@ -1049,7 +1061,7 @@ exports[`dynamic interface messages (es) > renders counts and optional details f
   "format.part": "Part null",
   "format.percent": "42.5 %",
   "format.sessions": "0 sesiones",
-  "import.aiPrompt": "Convierte en JSON las correcciones de ingles que pegue o adjunte como fotos o capturas, para importarlas en mi Error Log C1. Procesa una sola sesion de practica por tanda: todos los errores deben pertenecer a esa misma sesion.
+  "import.aiPrompt": "Convierte en JSON las correcciones de ingles que pegue o adjunte como fotos o capturas, para importarlas en mi Error Log C1. Procesa una sola sesion de practica por tanda: todos los errores deben pertenecer a esa misma sesion. Una sesion es una sola part del examen: si las correcciones abarcan varias parts (un simulacro o un parcial), no las juntes en una sesion ni pongas paper y part a null; procesa solo una part y dime que las demas van en tandas aparte, una por part.
 
 FORMATO DE SALIDA
 
@@ -1142,6 +1154,7 @@ Datos de la sesion y correcciones (texto o imagenes adjuntas):
   "palette.goTo": "Ir a [section]",
   "palette.noResults": "Sin resultados para «café & té».",
   "palette.switchLanguage": "Cambiar idioma a [language]",
+  "partFilter.paperAll": "RUOE · todas las parts",
   "paste.detectedRows": "Detectado: 0 errores sin cabecera",
   "paste.detectedSession": "Detectado: sesión + 0 errores",
   "paste.headerIgnored": "Si el texto trae cabecera de sesión, no sustituye ni suma los recuentos de «Mi apunte — café».",
@@ -1175,6 +1188,9 @@ Datos de la sesion y correcciones (texto o imagenes adjuntas):
   "review.editorTitle": "Error 2 de 12",
   "review.headerIgnored": "El bloque traía cabecera: no sustituye ni suma los recuentos de «Mi apunte — café».",
   "review.moreDetailsHint": "· enunciado, ítem, subcategoría",
+  "review.partWarningMismatch": "La sesión es RUOE · Part 3, pero hay errores marcados como Part 4.",
+  "review.partWarningMissing": "Esta sesión de tipo Parcial no tiene part.",
+  "review.partWarningPrefixes": "La sesión no tiene part, pero hay errores marcados como Part 1 y Part 4.",
   "review.pendingBar": "0 de 5 listos · la tanda se guarda entera",
   "review.pendingCount": "Pendientes · 0",
   "review.pickerOption": "Error 2 de 12",
@@ -1377,7 +1393,7 @@ exports[`dynamic interface messages (es) > renders counts and optional details f
   "format.part": "Part 1",
   "format.percent": "42.5 %",
   "format.sessions": "1 sesión",
-  "import.aiPrompt": "Convierte en JSON las correcciones de ingles que pegue o adjunte como fotos o capturas, para importarlas en mi Error Log C1. Procesa una sola sesion de practica por tanda: todos los errores deben pertenecer a esa misma sesion.
+  "import.aiPrompt": "Convierte en JSON las correcciones de ingles que pegue o adjunte como fotos o capturas, para importarlas en mi Error Log C1. Procesa una sola sesion de practica por tanda: todos los errores deben pertenecer a esa misma sesion. Una sesion es una sola part del examen: si las correcciones abarcan varias parts (un simulacro o un parcial), no las juntes en una sesion ni pongas paper y part a null; procesa solo una part y dime que las demas van en tandas aparte, una por part.
 
 FORMATO DE SALIDA
 
@@ -1470,6 +1486,7 @@ Datos de la sesion y correcciones (texto o imagenes adjuntas):
   "palette.goTo": "Ir a [section]",
   "palette.noResults": "Sin resultados para «café & té».",
   "palette.switchLanguage": "Cambiar idioma a [language]",
+  "partFilter.paperAll": "RUOE · todas las parts",
   "paste.detectedRows": "Detectado: 1 error sin cabecera",
   "paste.detectedSession": "Detectado: sesión + 1 error",
   "paste.headerIgnored": "Si el texto trae cabecera de sesión, no sustituye ni suma los recuentos de «Mi apunte — café».",
@@ -1503,6 +1520,9 @@ Datos de la sesion y correcciones (texto o imagenes adjuntas):
   "review.editorTitle": "Error 2 de 12",
   "review.headerIgnored": "El bloque traía cabecera: no sustituye ni suma los recuentos de «Mi apunte — café».",
   "review.moreDetailsHint": "· enunciado, ítem, subcategoría, al final de la sesión",
+  "review.partWarningMismatch": "La sesión es RUOE · Part 3, pero hay errores marcados como Part 4.",
+  "review.partWarningMissing": "Esta sesión de tipo Parcial no tiene part.",
+  "review.partWarningPrefixes": "La sesión no tiene part, pero hay errores marcados como Part 1 y Part 4.",
   "review.pendingBar": "1 de 5 listos · la tanda se guarda entera",
   "review.pendingCount": "Pendientes · 1",
   "review.pickerOption": "Error 2 de 12 · falta",
@@ -1705,7 +1725,7 @@ exports[`dynamic interface messages (es) > renders counts and optional details f
   "format.part": "Part 2",
   "format.percent": "42.5 %",
   "format.sessions": "2 sesiones",
-  "import.aiPrompt": "Convierte en JSON las correcciones de ingles que pegue o adjunte como fotos o capturas, para importarlas en mi Error Log C1. Procesa una sola sesion de practica por tanda: todos los errores deben pertenecer a esa misma sesion.
+  "import.aiPrompt": "Convierte en JSON las correcciones de ingles que pegue o adjunte como fotos o capturas, para importarlas en mi Error Log C1. Procesa una sola sesion de practica por tanda: todos los errores deben pertenecer a esa misma sesion. Una sesion es una sola part del examen: si las correcciones abarcan varias parts (un simulacro o un parcial), no las juntes en una sesion ni pongas paper y part a null; procesa solo una part y dime que las demas van en tandas aparte, una por part.
 
 FORMATO DE SALIDA
 
@@ -1798,6 +1818,7 @@ Datos de la sesion y correcciones (texto o imagenes adjuntas):
   "palette.goTo": "Ir a [section]",
   "palette.noResults": "Sin resultados para «café & té».",
   "palette.switchLanguage": "Cambiar idioma a [language]",
+  "partFilter.paperAll": "RUOE · todas las parts",
   "paste.detectedRows": "Detectado: 2 errores sin cabecera",
   "paste.detectedSession": "Detectado: sesión + 2 errores",
   "paste.headerIgnored": "Si el texto trae cabecera de sesión, no sustituye ni suma los recuentos de «Mi apunte — café».",
@@ -1831,6 +1852,9 @@ Datos de la sesion y correcciones (texto o imagenes adjuntas):
   "review.editorTitle": "Error 2 de 12",
   "review.headerIgnored": "El bloque traía cabecera: no sustituye ni suma los recuentos de «Mi apunte — café».",
   "review.moreDetailsHint": "· enunciado, ítem, subcategoría",
+  "review.partWarningMismatch": "La sesión es RUOE · Part 3, pero hay errores marcados como Part 4.",
+  "review.partWarningMissing": "Esta sesión de tipo Parcial no tiene part.",
+  "review.partWarningPrefixes": "La sesión no tiene part, pero hay errores marcados como Part 1 y Part 4.",
   "review.pendingBar": "2 de 5 listos · la tanda se guarda entera",
   "review.pendingCount": "Pendientes · 2",
   "review.pickerOption": "Error 2 de 12",

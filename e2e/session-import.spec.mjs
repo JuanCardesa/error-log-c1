@@ -180,3 +180,26 @@ test('confirma una tanda sin errores y no repite el aviso al recargar', async ({
   await expect(notice).toHaveCount(0);
   await expect(page.getByText('Sesión sin errores: 6 de 8 aciertos.', { exact: false })).toBeVisible();
 });
+
+test('avisa, sin bloquear, de un test con varias parts en una sola sesión', async ({ page }) => {
+  const mixed = {
+    session: { ...session, kind: 'PARCIAL', sourceRef: 'Test mezclado e2e', itemsTotal: 20, itemsCorrect: 18 },
+    errors: [
+      { ...row, itemRef: '3', subcategory: 'Part 1 · call off' },
+      { ...row, itemRef: '20', prompt: 'It was a ___ decision. (DECIDE)', correctAnswer: 'decisive', category: 'WORD_FORMATION', subcategory: 'part 3 · -ive' },
+    ],
+  };
+  await preview(page, mixed);
+  const warning = workspace(page).getByRole('status').filter({ hasText: 'Una sesión, una part' });
+  await expect(warning).toContainText('Esta sesión de tipo Parcial no tiene part.');
+  await expect(warning).toContainText('hay errores marcados como Part 1 y Part 3');
+  await expect(warning).toContainText('Divide este test en una sesión por part.');
+  await expect(workspace(page).getByRole('button', { name: /^Crear sesión/ })).toHaveAttribute('aria-disabled', 'false');
+
+  // La tanda de un capturador (DRILL sin paper ni part ni prefijos) no avisa.
+  await page.goto('/registrar');
+  await page.evaluate(() => { window.localStorage.clear(); });
+  await preview(page, { session, errors: [row] });
+  await expect(workspace(page)).toBeVisible();
+  await expect(workspace(page).getByText('Una sesión, una part')).toHaveCount(0);
+});

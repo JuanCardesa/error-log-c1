@@ -7,10 +7,11 @@ import { useCallback, useEffect, useId, useMemo, useRef, useState, useTransition
 import { CAUSES, CAUSE_META, CONFIDENCES, type Cause } from '@/lib/domain/enums';
 import type { SessionRow } from '@/lib/domain/types';
 import { errorsForRow } from '@/lib/import/errors';
+import { type PartWarning, partWarnings } from '@/lib/import/partCheck';
 import { RULE_NOTE_MIN_LENGTH } from '@/lib/validation/schemas';
 import { CategoryCombobox } from '../_shared/CategoryCombobox';
 import { ConfirmDialog } from '../_shared/ConfirmDialog';
-import { mediumDate, practiceLongLabel, sessionTitle } from '../_shared/format';
+import { mediumDate, partList, practiceLabel, practiceLongLabel, sessionTitle } from '../_shared/format';
 import { useT } from '../_shared/i18nClient';
 import { Kbd } from '../_shared/Kbd';
 import { useShortcutLabels } from '../_shared/shortcuts';
@@ -257,6 +258,11 @@ export function ImportWorkspace({ initial, today, openSessions, fixedTarget, sub
   const canChangeTarget = fixedTarget === null && openSessions.length > 0;
   const summary = target === null ? header : target;
   const done = rows.length - pending.size;
+  // Una sesión es una part: avisa, sin bloquear, de un test con varias parts en una sesión.
+  const partIssues = partWarnings(summary, rows.map((row) => row.subcategory));
+  const partIssueText = (issue: PartWarning): string => (issue.kind === 'MISSING_PART' ? t.review.partWarningMissing(t.labels.kind[issue.sessionKind])
+    : issue.kind === 'PREFIX_WITHOUT_PART' ? t.review.partWarningPrefixes(partList(issue.parts, t))
+      : t.review.partWarningMismatch(practiceLabel(summary, t), partList(issue.parts, t)));
   const rejectedFor = (id: number) => (save.kind === 'rejected' ? save.byRow.get(id) ?? {} : {});
   const saveLabel = saving ? t.common.saving
     : target === null
@@ -333,6 +339,15 @@ export function ImportWorkspace({ initial, today, openSessions, fixedTarget, sub
       )}
       {target === null && headerIncomplete && !headerOpen && (
         <p className={ui.helpWarn}>{t.review.headerMissingItems}</p>
+      )}
+      {partIssues.length > 0 && (
+        <div className={`${ui.notice} ${styles.partWarning}`} role="status">
+          <span className={ui.noticeTitleWarn}>{t.review.partWarningTitle}</span>
+          <span className={styles.partWarningText}>
+            {partIssues.map((issue) => <span key={issue.kind}>{partIssueText(issue)}</span>)}
+            <strong>{t.review.partWarningAction}</strong>
+          </span>
+        </div>
       )}
 
       {/* Montado aunque esté cerrado: lo escrito en la cabecera no se pierde. */}

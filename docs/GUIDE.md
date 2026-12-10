@@ -70,10 +70,25 @@ La app no conecta con una IA ni lee fotos directamente. Si utilizas una herramie
 externa, las correcciones se las facilitas tú. Revisa su respuesta: puede interpretar mal
 el ejercicio. Cuando faltan causa y confianza se proponen `DESCONOCIMIENTO` y `DUDABA`.
 
+**Una sesión es una sola part.** Un simulacro o un parcial con varias parts se registra como
+una sesión por part, con la misma fecha, tipo y fuente, y la part en la referencia
+(`Test 2 · RUOE Part 3`). Así cada part cuenta en la precisión RUOE. Si la revisión recibe
+un parcial o simulacro sin part, o errores marcados `Part N ·` en la subcategoría que no
+son de la part de la sesión, avisa: «Divide este test en una sesión por part». El aviso no
+impide guardar.
+
 Una sesión con cero errores también cuenta: es parte del denominador. Las ventanas
 del informe son de 30 y 60 días; Falsas certezas usa siempre 30 días.
-En Sesiones puedes buscar por referencia, fuente o fecha y filtrar por estado y práctica;
-**Errores** busca en todos tus fallos, y Ctrl/⌘+K abre la búsqueda global.
+En Sesiones puedes buscar por referencia, fuente o fecha y filtrar por estado, práctica y
+part; **Errores** busca en todos tus fallos, y Ctrl/⌘+K abre la búsqueda global.
+
+El filtro **Part** de Errores y Sesiones lleva siempre el paper delante («RUOE · Part 3»,
+«Listening · Part 2»), así que los fallos de word formation no se mezclan con los de
+Listening. En Errores, «RUOE · Part 3» deja los fallos de todas las sesiones RUOE Part 3, de
+cualquier test o fuente; en Sesiones, «RUOE · Part 4» deja las sesiones de transformaciones
+para rehacerlas. «Sin part» muestra las sesiones sin formato de examen, útil para encontrar
+tandas que haya que reclasificar. El filtro vive en la URL y puedes guardarlo como marcador:
+`/errores?practica=RUOE&parte=3`.
 
 Para ejercicios del libro que no siguen una tarea de Cambridge, elige **Sin formato de
 examen** en Formato de examen. No tendrás que indicar Part; sí los ítems y aciertos. Indica unidad,

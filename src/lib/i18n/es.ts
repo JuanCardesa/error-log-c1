@@ -350,7 +350,7 @@ export const es: PartialMessages<Messages> = {
       `${repeated ? 'Tanda ya guardada' : 'Sesión creada'} con ${errors(created)}.${skipped > 0
         ? ` ${skipped === 1 ? '1 repetido omitido' : `${String(skipped)} repetidos omitidos`}.` : ''}`,
     templateHeaders: ['Item', 'Enunciado', 'Mi respuesta', 'Correcta', 'Categoria', 'Regla'],
-    aiPrompt: (v) => `Convierte en JSON las correcciones de ingles que pegue o adjunte como fotos o capturas, para importarlas en mi Error Log C1. Procesa una sola sesion de practica por tanda: todos los errores deben pertenecer a esa misma sesion.
+    aiPrompt: (v) => `Convierte en JSON las correcciones de ingles que pegue o adjunte como fotos o capturas, para importarlas en mi Error Log C1. Procesa una sola sesion de practica por tanda: todos los errores deben pertenecer a esa misma sesion. Una sesion es una sola part del examen: si las correcciones abarcan varias parts (un simulacro o un parcial), no las juntes en una sesion ni pongas paper y part a null; procesa solo una part y dime que las demas van en tandas aparte, una por part.
 
 FORMATO DE SALIDA
 
@@ -623,6 +623,11 @@ Datos de la sesion y correcciones (texto o imagenes adjuntas):
     closeHeader: 'Cerrar datos de la sesión',
     headerIgnored: (title) => `El bloque traía cabecera: no sustituye ni suma los recuentos de «${title}».`,
     headerMissingItems: 'Faltan los ítems y aciertos de la sesión. Complétalos en «Editar sesión».',
+    partWarningTitle: 'Una sesión, una part',
+    partWarningMissing: (kind) => `Esta sesión de tipo ${kind} no tiene part.`,
+    partWarningPrefixes: (parts) => `La sesión no tiene part, pero hay errores marcados como ${parts}.`,
+    partWarningMismatch: (session, parts) => `La sesión es ${session}, pero hay errores marcados como ${parts}.`,
+    partWarningAction: 'Divide este test en una sesión por part. Si aun así quieres guardarla tal cual, puedes hacerlo.',
     newSessionData: 'Datos de la sesión nueva',
     filterList: 'Filtrar la lista',
     all: 'Todos',
@@ -696,6 +701,13 @@ Datos de la sesion y correcciones (texto o imagenes adjuntas):
     noMatch: 'Ningún error coincide con la búsqueda y los filtros activos.',
     none: 'Todavía no hay errores. Aparecerán aquí al guardar tu primera sesión.',
     pages: 'Páginas de errores',
+  },
+
+  partFilter: {
+    label: 'Part',
+    all: 'Todas las parts',
+    paperAll: (paper) => `${paper} · todas las parts`,
+    none: 'Sin part',
   },
 
   certainties: {

@@ -137,6 +137,12 @@ se conservan; no se actualizan automáticamente al editar después el error en l
   o ambos están informados. Null significa «no aplica», no «pendiente de rellenar».
   Se rechazan pares parcialmente nulos, papers desconocidos y parts no enteras.
   El enum de papers conserva los cuatro valores de Cambridge.
+- **Una sesión = una part (2026-12-10).** La part vive en la sesión (`paper` + `part`),
+  no en el error: `error_row` no tiene part y la precisión por part (Q3) necesita los ítems
+  de cada part, que solo tiene la sesión. Un test con varias parts (`PARCIAL`,
+  `SIMULACRO`) se registra como una sesión por part, con la misma fecha, tipo, fuente y
+  `timed`, y la part en `source_ref` (`Test 2 · RUOE Part 3`). `part` es la del examen
+  actual según el tipo de tarea, aunque un libro antiguo la numere de otra forma.
 - Fuente y formato son independientes: `LIBRO` puede contener ejercicios libres o
   tareas de examen. Unidad, página y ejercicio se indican en `source_ref`. Las sesiones
   sin formato siguen necesitando `items_total` e `items_correct`, incluidos los ceros;
@@ -324,6 +330,13 @@ La revisión de respuesta correcta, categoría y regla sigue siendo obligatoria.
   para añadir a una sesión existente. Su límite sigue siendo 100 filas. El sobre admite
   0–300 errores para conservar la tanda completa, con un máximo de 200 000 caracteres.
   Cero errores es válido y conserva el denominador de las actividades acertadas.
+- **Candado de una part por sesión.** Antes de guardar, la vista previa avisa, sin
+  bloquear, cuando la sesión (la nueva o la de destino) es `PARCIAL` o `SIMULACRO` sin
+  part, cuando no tiene part y trae errores cuya `subcategory` empieza por `Part N ·`, o
+  cuando tiene part y trae errores con otra. El aviso dice «Divide este test en una sesión
+  por part». Una tanda `DRILL` sin paper ni part y sin prefijos (la del capturador) no
+  avisa. No bloquea porque el guardado solo exige lo que el modelo no admite; esto es una
+  convención de registro.
 - Si hay sesiones abiertas, la vista previa ofrece crear una nueva o añadir a una de
   ellas, identificadas por id, fecha y referencia. Al añadir se conserva su cabecera;
   **no se suman automáticamente los recuentos** y se avisa de ello. El servidor vuelve
@@ -351,6 +364,14 @@ La revisión de respuesta correcta, categoría y regla sigue siendo obligatoria.
 7. **Exportar** — un CSV por cada query que sea una tabla (Q1–Q4 y Q7), más un dump JSON
    con solo los datos: filas, anotaciones de Writing y espejo de Anki, sin agregaciones
    ni ventana (`formatVersion: 4`).
+
+**Filtro por part (2026-12-10).** Errores y Sesiones filtran por la part de la sesión, siempre
+con su paper: RUOE Part 3 no es Listening Part 3. En la URL son `practica` (paper, o `libre`
+para sin formato de examen) y `parte` (número dentro del máximo del paper):
+`/errores?practica=RUOE&parte=3`, `/registrar?practica=RUOE&parte=4`. «Sin part» es
+`practica=libre`, porque `part` es null exactamente cuando `paper` lo es. Se combina en AND
+con los demás filtros. Una `parte` sin paper, fuera de rango o mal escrita se ignora. Las
+opciones del menú son los pares paper/part con alguna sesión, más el de la URL.
 
 CRUD completo: crear sesión, cerrarla, reabrirla, corregir sesiones pasadas, editar y
 borrar filas de error. Borrado con confirmación. Nada de datos irrecuperables por un clic.
