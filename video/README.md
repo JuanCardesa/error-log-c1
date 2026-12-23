@@ -24,3 +24,11 @@ needs `plate` again.
   Replace `public/music.wav` to use another track.
 
 Set `REMOTION_BROWSER` to use an installed Chrome instead of downloading one.
+
+The finished videos live in `docs/media/`: `launch-en.mp4`, `launch-es.mp4` and a poster for
+each. They are kept under 10 MB, GitHub's limit for a video in a README. After a new render:
+
+```sh
+ffmpeg -y -i out/launch-en.mp4 -c:v libx264 -preset slow -crf 26.5 -pix_fmt yuv420p \
+  -c:a aac -b:a 160k -movflags +faststart ../docs/media/launch-en.mp4
+```
