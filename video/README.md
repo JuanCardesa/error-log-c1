@@ -1,20 +1,26 @@
 # Launch video
 
-A 26-second motion piece for Error Log C1, made with [Remotion](https://www.remotion.dev/)
-(free for individuals; see its licence for companies). It is separate from the app and has
-its own dependencies.
+A 26-second 3D motion piece for Error Log C1, made with [Remotion](https://www.remotion.dev/)
+(free for individuals; see its licence for companies) and three.js. It is separate from the
+app and has its own dependencies.
 
 ```sh
 npm install
 npm run music       # needs Python 3 with numpy; writes public/music.wav
-npm run studio      # preview and scrub
+npm run studio      # preview; set shutter to 1 in the props panel to go faster
+npm run plate       # the 3D layer with motion blur, once for both languages (slow)
 npm run render:en   # out/launch-en.mp4
 npm run render:es   # out/launch-es.mp4
 ```
 
+Changing words only needs the last step. Changing anything in `world.js` or `Stage.jsx`
+needs `plate` again.
+
 - `src/copy.js`: all on-screen text, in English and Spanish.
-- `src/scenes/`: Hook, Marks, Review and Resolve, in order. Timings are frames at 60 fps;
-  one beat is 30 frames.
-- `music.py`: original soundtrack, synced to those frames. Replace `public/music.wav` to use another track.
+- `src/world.js`: the 3D scene and camera, as pure functions of the frame.
+- `src/Stage.jsx`: motion blur and bloom.
+- `src/Overlay.jsx`: headlines, labels and the logo.
+- `music.py`: original soundtrack, synced to the same frames (60 fps; one beat is 30).
+  Replace `public/music.wav` to use another track.
 
 Set `REMOTION_BROWSER` to use an installed Chrome instead of downloading one.

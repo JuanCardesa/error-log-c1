@@ -1,15 +1,12 @@
 import { Easing, interpolate } from 'remotion';
 
 export const C = {
-  paper: '#f6f5f1',
-  ink: '#20231f',
-  ink2: '#5b6259',
-  rule: '#daddd5',
+  bg: '#080c0b',
+  white: '#f1f5f2',
+  dim: '#7d8c85',
+  red: '#ff4a3a',
+  mint: '#5ef0b4',
   brand: '#304f46',
-  danger: '#b23830',
-  bright: '#d9483e',
-  mint: '#c9dcd3',
-  muted: '#c3c8bf',
 };
 
 export const out = Easing.bezier(0.16, 1, 0.3, 1);

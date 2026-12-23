@@ -14,8 +14,9 @@ const faces = [
 ];
 
 const handle = delayRender('fonts');
-Promise.all(
+export const fontsReady = Promise.all(
   faces.map(async ([family, url, weight]) => {
     document.fonts.add(await new FontFace(family, `url(${url})`, { weight }).load());
   }),
-).then(() => continueRender(handle));
+);
+fontsReady.then(() => continueRender(handle));

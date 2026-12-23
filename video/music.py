@@ -169,14 +169,41 @@ for bar in range(6):
         pluck(ch[k] + 12, at + s * 0.125, 0.085 + 0.03 * (s % 4 == 0), pan=0.55 * (-1) ** s, d=0.8)
 boom(8.0, 0.8)
 
-# Squares landing, rejected columns falling, the block closing.
+# A saw layer under the bass gives the lift more edge.
+for bar in range(6):
+    root = chords[bar % 4][0]
+    for s in range(16):
+        if s % 4 == 0:
+            continue
+        t = tt(0.11)
+        f = hz(root if root <= 45 else root - 12)
+        saw = sum(np.sin(2 * np.pi * f * k * t) / k for k in range(1, 22))
+        pads.append((lowpass(saw, 500 + 260 * bar + 500 * (s % 4 == 3)) * np.minimum(1, (0.11 - t) / 0.03) * np.minimum(1, t * 400) * 0.11, 8.0 + bar * 2 + s * 0.125, 0.0))
+
+# The glitch on the headline.
+for at in (4.0, 4.04, 4.09, 4.15, 4.76, 4.82, 5.36, 5.42):
+    d = rng.uniform(0.02, 0.05)
+    add(np.sign(np.sin(2 * np.pi * rng.uniform(180, 1500) * tt(d))) * rng.uniform(0.5, 1), at, 0.13, pan=rng.uniform(-0.8, 0.8), send=0.2)
+
+# The scan across the columns, then the lock on the tallest one.
+t = tt(1.65)
+add(np.sin(2 * np.pi * (300 * t + 190 * t**2)) * np.sin(np.pi * t / 1.65) ** 2, 10.0, 0.05, send=0.5)
+for at in (11.5, 11.6, 11.7):
+    pluck(93, at, 0.12, d=0.25, send=0.3)
+
+# Blocks landing, the other columns bursting, the slices turning, the cube closing.
 for i in range(46):
     tick(8.45 + i * 0.026, 0.07)
+for at in (14.0, 14.25, 14.5, 14.75):
+    whoosh(at, 0.2, 0.16)
+    slash(at + 0.2, 0.13)
+    pluck(48, at + 0.2, 0.22, d=0.3, send=0.3)
+boom(12.0, 0.6)
 whoosh(12.0, 1.1, 0.3, up=False)
 for i in range(16):
-    tick(13.5 + i * 0.045, 0.1)
-whoosh(15.0, 0.98, 0.4)
-boom(16.0, 0.65)
+    tick(12.7 + i * 0.03, 0.09)
+boom(15.23, 0.6)
+whoosh(15.5, 0.8, 0.3)
 
 # Card landings (frames 978, 1035, 1095, 1155).
 for i, (fr, m) in enumerate(((978, 77), (1035, 79), (1095, 81), (1155, 84))):
