@@ -25,14 +25,12 @@
   <a href="#documentation">Documentation</a>
 </p>
 
-<p align="center">
-  <a href="docs/media/launch-en.mp4"><img src="docs/media/launch.webp" alt="Launch video. The phrase 'made research' is struck out in red and multiplies; the red marks sort into columns by type of mistake; one becomes a study card that returns on days 1, 4, 12 and 30, until the phrase reads 'carried out research'." width="880"></a>
-</p>
+https://github.com/user-attachments/assets/07c01e6a-59e0-4942-9bb0-249a15ad4c46
 
 <p align="center">
-  <a href="docs/media/launch-en.mp4"><b>Watch with sound</b></a> (0:26)
+  <sub>Launch video, 0:26, with sound.</sub>
   &nbsp;·&nbsp;
-  <a href="docs/media/launch-es.mp4">Spanish version</a>
+  <a href="https://github.com/user-attachments/assets/e5bcf9f0-a6f3-4f15-b9d1-43143a49e8b8">Spanish version</a>
 </p>
 
 <p align="center">
