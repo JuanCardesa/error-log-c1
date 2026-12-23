@@ -26,6 +26,16 @@
 </p>
 
 <p align="center">
+  <a href="docs/media/launch-en.mp4"><img src="docs/media/launch.webp" alt="Launch video. The phrase 'made research' is struck out in red and multiplies; the red marks sort into columns by type of mistake; one becomes a study card that returns on days 1, 4, 12 and 30, until the phrase reads 'carried out research'." width="880"></a>
+</p>
+
+<p align="center">
+  <a href="docs/media/launch-en.mp4"><b>Watch with sound</b></a> (0:26)
+  &nbsp;·&nbsp;
+  <a href="docs/media/launch-es.mp4">Spanish version</a>
+</p>
+
+<p align="center">
   <a href="https://github.com/user-attachments/assets/b191da2c-9ab6-449a-b76e-7a7fbf8353ad"><img src="docs/media/demo-thumbnail.webp" alt="Demo video. The frame shows a pasted batch under review: the answer 'made' is corrected to 'carried out', with its category, cause, confidence and rule." width="880"></a>
 </p>
 
