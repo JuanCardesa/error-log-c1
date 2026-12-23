@@ -25,13 +25,17 @@ needs `plate` again.
 
 Set `REMOTION_BROWSER` to use an installed Chrome instead of downloading one.
 
-The finished videos live in `docs/media/`: `launch-en.mp4`, `launch-es.mp4` and a poster for
-each. They are kept under 10 MB, GitHub's limit for a video in a README. After a new render:
+## Publishing
+
+The main README shows GitHub's own player, which only works with a `user-attachments` link on
+a line of its own. Uploads are limited to 10 MB on free plans, so encode a copy in two passes:
 
 ```sh
-ffmpeg -y -i out/launch-en.mp4 -c:v libx264 -preset slow -crf 26.5 -pix_fmt yuv420p \
-  -c:a aac -b:a 160k -movflags +faststart ../docs/media/launch-en.mp4
+ffmpeg -y -i out/launch-en.mp4 -c:v libx264 -preset slower -b:v 2780k -aq-mode 3 -aq-strength 0.9 \
+  -pix_fmt yuv420p -pass 1 -an -f null -
+ffmpeg -y -i out/launch-en.mp4 -c:v libx264 -preset slower -b:v 2780k -aq-mode 3 -aq-strength 0.9 \
+  -pix_fmt yuv420p -pass 2 -c:a aac -b:a 128k -movflags +faststart out/launch-en-github.mp4
 ```
 
-`docs/media/launch.webp` is the silent animated preview in the main README: the English
-video at 15 fps and 880 px wide, saved with Pillow at quality 62.
+Drag the file into a GitHub comment box and copy the link it creates into the README.
+`docs/media/` keeps a lighter copy of both videos and their posters.
