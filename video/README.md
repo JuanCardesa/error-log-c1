@@ -32,3 +32,6 @@ each. They are kept under 10 MB, GitHub's limit for a video in a README. After a
 ffmpeg -y -i out/launch-en.mp4 -c:v libx264 -preset slow -crf 26.5 -pix_fmt yuv420p \
   -c:a aac -b:a 160k -movflags +faststart ../docs/media/launch-en.mp4
 ```
+
+`docs/media/launch.webp` is the silent animated preview in the main README: the English
+video at 15 fps and 880 px wide, saved with Pillow at quality 62.
