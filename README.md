@@ -25,6 +25,14 @@
   <a href="#documentation">Documentation</a>
 </p>
 
+https://github.com/user-attachments/assets/07c01e6a-59e0-4942-9bb0-249a15ad4c46
+
+<p align="center">
+  <sub>Launch video, 0:26, with sound.</sub>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/user-attachments/assets/e5bcf9f0-a6f3-4f15-b9d1-43143a49e8b8">Spanish version</a>
+</p>
+
 <p align="center">
   <a href="https://github.com/user-attachments/assets/b191da2c-9ab6-449a-b76e-7a7fbf8353ad"><img src="docs/media/demo-thumbnail.webp" alt="Demo video. The frame shows a pasted batch under review: the answer 'made' is corrected to 'carried out', with its category, cause, confidence and rule." width="880"></a>
 </p>

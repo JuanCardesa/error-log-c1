@@ -3,6 +3,24 @@
 Formato inspirado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Cada
 versión corresponde a un tag `vX.Y` en `main`; `package.json` lleva el mismo número.
 
+## [2.3] — 2026-12-24
+
+Versión menor: el README se abre con un vídeo de lanzamiento. La aplicación no cambia: no hay
+migraciones ni dependencias nuevas.
+
+### Añadido
+
+- **Vídeo de lanzamiento** de 26 segundos, en inglés y en español, que cuenta el problema y la
+  solución: los errores que se repiten, el patrón que forman y el que toca estudiar. El README
+  lo muestra en el reproductor de GitHub, encima de la demo.
+- **Proyecto del vídeo en `video/`** (Remotion y three.js), con su propio `package.json` y
+  separado de la aplicación. `video/README.md` explica cómo editarlo, generarlo y publicarlo.
+- Copias ligeras de los dos vídeos y sus portadas en `docs/media/`.
+
+### Notas para actualizar desde 2.2
+
+- No hay migración ni ningún paso adicional.
+
 ## [2.2] — 2026-12-10
 
 Versión menor: cada sesión es de una sola part, y Errores y Sesiones filtran por ella. No hay
